@@ -19,8 +19,19 @@ file_info = requests.get( url ).json()
 
 out_file = "out4.json"　　　　　　　　　　　　　# ---- 以下を編集
 
-fh_out = open( out_file, "w", encoding="utf-8" )
-json.dump( file_info, fh_out, indent=4, ensure_ascii=False )
-fh_out.close()
-
+fh_out = open( out_file, "w", encoding="utf-8" )　　　　　　　　　# 1)
+json.dump( file_info, fh_out, indent=4, ensure_ascii=False )    # 2)
+fh_out.close()                                                  # 3)
 ```
+
+出来上がった"out4.json"ファイルをテキストエディタで開いてみると、以下のように
+なっていると思います。
+```
+{
+    "name": "01026_peaks.zip",
+    "size": 2.530384
+}
+```
+json形式では、文字列（リテラル）はダブルクォーテーション「"」でくくり、シングルクオーテーション「'」ではくくらないという決まりなので、そのように正しく記載されていることが分かります。
+
+また、「項目名（キー）」と「値」が一行ごとに書き出されるため、jsonファイルの形が確認しやすいです。
