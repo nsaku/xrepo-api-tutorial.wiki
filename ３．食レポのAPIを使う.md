@@ -54,21 +54,27 @@ import requests
 
 url = "http://metabolites.in/foods/api/dl-info-peaks/01026"
 
-data = requests.get(url).json()
+response = requests.get(url)
 
-print( data )
+print( response.text )
 ```
 
 * ファイルを保存して実行します。
 
 ```
 ============== RESTART: C:\Users\sakura\Desktop\python\test2.py ==============
-{'name': '01026_peaks.zip', 'size': 2.530384}
->>>
+{"name":"01026_peaks.zip","size":2.530384}
+>>> 
 ```
 
-ブラウザで見た時と同様の結果が得られています。
+ブラウザで見た時と同じ結果が得られています。
 
 ※ requestsというモジュールがインストールされていないと、エラーになります。[１．環境設定と確認](https://github.com/nsaku/xrepo-api-tutorial/wiki/%EF%BC%91%EF%BC%8E%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A%E3%81%A8%E7%A2%BA%E8%AA%8D)に従ってrequestsモジュールをインストールしてください。
 
+<br/>
 
+## プログラムの説明
+
+* `request.get( url )`で、HTTPアクセスした結果を得て、
+* `response`に格納し、
+* そのテキスト情報（`response.text`）を、`print`で表示しています。
