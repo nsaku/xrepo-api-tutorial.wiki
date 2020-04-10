@@ -1,4 +1,3 @@
-Welcome to the xrepo-api-tutorial wiki!
 
 Pythonを使ったチュートリアル
 
