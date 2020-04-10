@@ -69,5 +69,6 @@ print( data )
 
 ブラウザで見た時と同様の結果が得られています。
 
-※ requestsというモジュールがインストールされていないと、エラーになります。
+※ requestsというモジュールがインストールされていないと、エラーになります。[１．環境設定と確認](https://github.com/nsaku/xrepo-api-tutorial/wiki/%EF%BC%91%EF%BC%8E%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A%E3%81%A8%E7%A2%BA%E8%AA%8D)に従ってrequestsモジュールをインストールしてください。
+
 
