@@ -48,15 +48,24 @@ http://metabolites.in/foods/api/dl-info-peaks/01080
 ※上記までの操作は、「[２．](https://github.com/nsaku/xrepo-api-tutorial/wiki/%EF%BC%92%EF%BC%8EPython%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B)」で確認できます。
 
 
-以下を記入します。
+以下の通りに記入します。
 ```python
 import requests
 
-fid = "01026"
-url = "http://metabolites.in/foods/api/dl-info-peaks/" + fid
+url = "http://metabolites.in/foods/api/dl-info-peaks/01026"
 
 data = requests.get(url).json()
 
 print( data )
 ```
+
+* ファイルを保存して実行します。
+
+```
+============== RESTART: C:\Users\sakura\Desktop\python\test2.py ==============
+{'name': '01026_peaks.zip', 'size': 2.530384}
+>>>
+```
+
+ブラウザで見た時と同様の結果が得られています。
 
