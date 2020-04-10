@@ -19,7 +19,7 @@ http://metabolites.in/foods/api/dl-info-peaks/01026
 {"name":"01026_peaks.zip","size":2.530384}
 ```
 
-食品番号「01026」の「こむぎ [パン類] 食パン」について、
+このAPIは、食品番号「01026」の「こむぎ [パン類] 食パン」について、
 ユーザーがダウンロードできるピーク情報が入ったzipファイルの、
 * name: ファイル名
 * size: ファイルサイズ（MB）
@@ -46,4 +46,17 @@ http://metabolites.in/foods/api/dl-info-peaks/01080
 * IDLEで編集します。
 
 ※上記までの操作は、「[２．](https://github.com/nsaku/xrepo-api-tutorial/wiki/%EF%BC%92%EF%BC%8EPython%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B)」で確認できます。
+
+
+以下を記入します。
+```python
+import requests
+
+fid = "01026"
+url = "http://metabolites.in/foods/api/dl-info-peaks/" + fid
+
+data = requests.get(url).json()
+
+print( data )
+```
 
