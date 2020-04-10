@@ -19,8 +19,8 @@ file_info = requests.get( url ).json()
 
 out_file = "out4.json"　　　　　　　　　　　　　# ---- 以下を編集
 
-fh_out = open(out_file, "w", encoding="utf-8")
-json.dump(file_info, fh_out, indent=4, ensure_ascii=False)
+fh_out = open( out_file, "w", encoding="utf-8" )
+json.dump( file_info, fh_out, indent=4, ensure_ascii=False )
 fh_out.close()
 
 ```
