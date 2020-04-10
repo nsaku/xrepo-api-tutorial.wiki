@@ -5,7 +5,7 @@
 食レポのAPIの詳細は、食レポの[「ヘルプ」→「APIによる高度な利用」](http://metabolites.in/foods/about/api)に詳しく記載
 されています。
 
-この項では、「[ダウンロードできるピークデータのZIPファイルの情報を取得する](http://metabolites.in/foods/about/api#about-api-json-dl-info-peaks)」というAPIを使って、pythonからの利用の仕方を確認します。
+この項では、例として、「[ダウンロードできるピークデータのZIPファイルの情報を取得する](http://metabolites.in/foods/about/api#about-api-json-dl-info-peaks)」というAPIを使って、pythonからの利用の仕方を確認します。
 
 
 ## APIの確認
@@ -14,10 +14,21 @@
 
 http://metabolites.in/foods/api/dl-info-peaks/01026
 
+下記のような結果がブラウザ上に表示されたと思います。
 ```
 {"name":"01026_peaks.zip","size":2.530384}
 ```
-※
+
+食品番号「01026」の「こむぎ [パン類] 食パン」について、
+ユーザーがダウンロードできるピーク情報が入ったzipファイルの、
+* name: ファイル名
+* size: ファイルサイズ（MB）
+を返しています。
+
+※ブラウザによっては、上記URLにアクセスすると、「名前を付けて保存」を聞かれることが
+あります。適当なファイル名を付けた後でファイルを開くと、上記と同じ結果が記載されていることと思います。
+
+<br/>
 
 ## プログラムの作成
 
