@@ -26,6 +26,9 @@ http://metabolites.in/foods/api/dl-info-peaks/01026
 
 を返しています。
 
+食レポのAPIは、結果を上記のような「json（ジェーソン）」と呼ばれるテキスト形式で返します。
+
+
 ※ブラウザによっては、上記URLにアクセスすると、「名前を付けて保存」を聞かれることが
 あります。適当なファイル名を付けた後でファイルを開くと、上記と同じ結果が記載されていることと思います。
 
@@ -40,7 +43,7 @@ http://metabolites.in/foods/api/dl-info-peaks/01080
 
 <br/>
 
-## プログラムの作成
+## 結果を得るプログラムの作成
 
 * 「test2.py」というファイルを作りましょう。
 * IDLEで編集します。
@@ -73,8 +76,116 @@ print( response.text )
 
 <br/>
 
-## プログラムの説明
+### プログラムの説明
 
 * `request.get( url )`で、HTTPアクセスした結果を得て、
 * `response`に格納し、
 * そのテキスト情報（`response.text`）を、`print`で表示しています。
+
+<br/>
+
+## pythonで扱えるデータになるように変更する
+
+下記のように、最後に2行を追加して、プログラムを少し改変します。
+
+```python
+import requests
+
+url = "http://metabolites.in/foods/api/dl-info-peaks/01026"
+
+response = requests.get(url) 
+
+print( response.text ) 
+
+file_info = response.json()      # 追加
+
+print( file_info )                # 追加
+```
+※「#」文字以降のその行の文字は、pythonプログラムから無視され、ただの「コメント」になります。
+
+
+上記のプログラムの最後の2行では、
+* `response.json()`というメソッド（命令）を使って、json形式で書かれたテキストファイルを解析し、
+* pythonで扱えるデータの形にしたものを、`file_info`に格納して、
+* `file_info`のデータ内容を`print`で表示しています。
+
+以下のようになれば成功です。
+```
+============== RESTART: C:\Users\sakura\Desktop\python\test2.py ==============
+{"name":"01026_peaks.zip","size":2.530384}
+{'name': '01026_peaks.zip', 'size': 2.530384}
+>>> 
+```
+
+### データとして扱えているか確認
+
+さらにプログラムを改変して、`files_info`に格納されているデータにアクセスしてみましょう。
+
+下記のように、最後の2行を追加してみます。
+
+```python
+import requests
+
+url = "http://metabolites.in/foods/api/dl-info-peaks/01026"
+
+response = requests.get(url) 
+
+print( response.text ) 
+
+file_info = response.json()      
+
+print( file_info )               
+
+print( file_info["name"] ) # 追加
+print( file_info["size"] ) # 追加
+```
+
+下記のような結果になれば成功です。
+
+```
+============== RESTART: C:\Users\sakura\Desktop\python\test2.py ==============
+{"name":"01026_peaks.zip","size":2.530384}
+{'name': '01026_peaks.zip', 'size': 2.530384}
+01026_peaks.zip
+2.530384
+>>> 
+```
+
+### プログラムの解説
+
+json形式では、
+* 「項目名（キー）」とその「値」がコロンで区切られており、
+* そのペアが複数ある場合は、カンマで区切られる
+
+という形をしています。
+
+この例では、「name」と「size」いう二つのキーがありました。
+
+改造したpythonプログラムでは、
+
+`file_info["name"]`
+
+のような書き方で、「キー（name）」に対応する「値（01026_peaks.zip）」にアクセスしています。
+
+
+`print( file_info )`
+
+の結果をよく見ると、元のjsonテキストと微妙に異なることが分かります。
+「name」などの文字列をくくるダブルクォーテーション「"」が、シングルクォーテーション「'」になっています。
+
+`print( response.text )`
+
+が、json形式そのものを表しているのに対し、
+
+`print( file_info )`
+
+は、pythonに格納されたデータの形を示しているという、微妙な違いがあるからです。
+
+## まとめ
+
+とにかく、食レポのAPIを使って、urlを指定することで、ネット越しにアクセスし、
+データをjson形式で取得して、それをpythonで使えるデータ形式に落とすことが
+できるようになりました。
+
+この基本さえできれば、あとは応用次第で色々な解析が可能になります。
+
